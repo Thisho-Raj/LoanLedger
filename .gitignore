@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+node_modules/
+dist/
+test-results/
+playwright-report/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+.taste-skill/
+
+# Third-party agent skills installed locally (not part of the app)
+.agents/
+.claude/
+*.tsbuildinfo
+skills-lock.json
+.impeccable/build/

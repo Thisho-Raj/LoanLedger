@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T16:17:48+00:00",
+  "title": "Design System: LoanLedger",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Passbook Paper",
+        "purpose": "Page ground.",
+        "canonical": "#eef1ee",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242524",
+          "#414341",
+          "#606260",
+          "#818381",
+          "#a3a6a3",
+          "#c8cac8",
+          "#edefed"
+        ],
+        "dark": "#181715"
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "purpose": "Panels, tables, dialogs, inputs.",
+        "canonical": "#fafbf9",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828381",
+          "#a4a5a4",
+          "#c9c9c8",
+          "#eeefee"
+        ],
+        "dark": "#201f1c"
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet Two",
+        "purpose": "Table headers, hover rows, non-payment ledger rows, dialog footers.",
+        "canonical": "#f3f5f2",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242524",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a5a3",
+          "#c8c9c8",
+          "#eeefed"
+        ],
+        "dark": "#282623"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Stamp-Pad Ink",
+        "purpose": "Primary text.",
+        "canonical": "#17202e",
+        "tonalRamp": [
+          "#080b11",
+          "#20252e",
+          "#3b424f",
+          "#586271",
+          "#788393",
+          "#9ca6b4",
+          "#c2cad6",
+          "#e9eff9"
+        ],
+        "dark": "#ece6d8"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "purpose": "Secondary text.",
+        "canonical": "#4a5464",
+        "tonalRamp": [
+          "#080b11",
+          "#20252e",
+          "#3b424e",
+          "#586271",
+          "#798393",
+          "#9da6b4",
+          "#c2cad6",
+          "#e9eff8"
+        ],
+        "dark": "#c3bcae"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "purpose": "Labels, captions, column headers.",
+        "canonical": "#6b7482",
+        "tonalRamp": [
+          "#080b10",
+          "#21252d",
+          "#3c424c",
+          "#5a626e",
+          "#7a8390",
+          "#9ea6b1",
+          "#c3cad3",
+          "#eaeff7"
+        ],
+        "dark": "#9b9486"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "purpose": "Ledger row lines, panel borders.",
+        "canonical": "#d8ddd8",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232623",
+          "#404340",
+          "#5e625e",
+          "#7f847f",
+          "#a2a6a2",
+          "#c7cac7",
+          "#edefed"
+        ],
+        "dark": "#34312c"
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "purpose": "Input borders, perforation dots, scrollbars.",
+        "canonical": "#c3cac4",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232623",
+          "#3f433f",
+          "#5d635e",
+          "#7e847f",
+          "#a1a7a2",
+          "#c6cac7",
+          "#ecefec"
+        ],
+        "dark": "#46423b"
+      },
+      "cloth": {
+        "role": "primary",
+        "displayName": "Navy Cloth",
+        "purpose": "Sidebar, mobile sheet, reversed plate.",
+        "canonical": "#1c3557",
+        "tonalRamp": [
+          "#030b19",
+          "#17263a",
+          "#2f435e",
+          "#4a6385",
+          "#6a84a8",
+          "#90a7c7",
+          "#b7cbe6",
+          "#e0f0ff"
+        ],
+        "dark": "#1f3a60"
+      },
+      "cloth-2": {
+        "role": "primary",
+        "displayName": "Navy Cloth Two",
+        "purpose": "Second cloth layer.",
+        "canonical": "#24426a",
+        "tonalRamp": [
+          "#020b1b",
+          "#14263d",
+          "#2c4362",
+          "#46638a",
+          "#6684ad",
+          "#8ca7cb",
+          "#b5cbea",
+          "#def0ff"
+        ],
+        "dark": "#27466f"
+      },
+      "cloth-ink": {
+        "role": "primary",
+        "displayName": "Cream Lettering",
+        "purpose": "Text on cloth.",
+        "canonical": "#ece6d6",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464238",
+          "#666154",
+          "#878275",
+          "#a9a599",
+          "#cdc9bf",
+          "#f1eee6"
+        ],
+        "dark": "#ebe6d9"
+      },
+      "cloth-ink-2": {
+        "role": "primary",
+        "displayName": "Cream-Blue Lettering",
+        "purpose": "Secondary text and inactive nav on cloth.",
+        "canonical": "#b6c3d6",
+        "tonalRamp": [
+          "#070b11",
+          "#1f252f",
+          "#3a434f",
+          "#576272",
+          "#788394",
+          "#9ca6b4",
+          "#c1cad6",
+          "#e8eff9"
+        ],
+        "dark": "#92a3bd"
+      },
+      "stamp": {
+        "role": "primary",
+        "displayName": "Teller-Stamp Blue",
+        "purpose": "Primary actions, Verified stamp, links, focus.",
+        "canonical": "#2a4b96",
+        "tonalRamp": [
+          "#010825",
+          "#10224c",
+          "#253f77",
+          "#3d5ea5",
+          "#5d80ca",
+          "#85a4e5",
+          "#aec9ff",
+          "#d9efff"
+        ],
+        "dark": "#8eaaf0"
+      },
+      "stamp-ink": {
+        "role": "primary",
+        "displayName": "Stamp Ink",
+        "purpose": "Text on stamp blue.",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "dark": "#0c1628"
+      },
+      "stamp-soft": {
+        "role": "primary",
+        "displayName": "Stamp Tint",
+        "purpose": "Active badge, selection.",
+        "canonical": "#e3e9f6",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252b",
+          "#3e424a",
+          "#5d616b",
+          "#7d828d",
+          "#a1a5af",
+          "#c5c9d1",
+          "#ebeef5"
+        ],
+        "dark": "#1d2d4d"
+      },
+      "stamp-on-cloth": {
+        "role": "primary",
+        "displayName": "Stamp on Cloth",
+        "purpose": "Stamp mark and logo bars on navy cloth (literal, not yet a custom property).",
+        "canonical": "#8fb4e6",
+        "tonalRamp": [
+          "#020b1c",
+          "#13253e",
+          "#2a4364",
+          "#44638c",
+          "#6484b0",
+          "#8ba7ce",
+          "#b3cbec",
+          "#ddf0ff"
+        ]
+      },
+      "principal": {
+        "role": "secondary",
+        "displayName": "Principal Green",
+        "purpose": "Principal column, Paid/Closed, progress.",
+        "canonical": "#2c7a47",
+        "tonalRamp": [
+          "#001102",
+          "#002e12",
+          "#144f2a",
+          "#2b7143",
+          "#4f9463",
+          "#7bb58a",
+          "#a8d7b3",
+          "#d5fadd"
+        ],
+        "dark": "#67bd86"
+      },
+      "principal-soft": {
+        "role": "secondary",
+        "displayName": "Principal Tint",
+        "purpose": "Principal badge ground.",
+        "canonical": "#e1efe5",
+        "tonalRamp": [
+          "#080c09",
+          "#202722",
+          "#3c453e",
+          "#59645d",
+          "#7a867d",
+          "#9ea8a1",
+          "#c3ccc5",
+          "#eaf0ec"
+        ],
+        "dark": "#15301f"
+      },
+      "principal-on-cloth": {
+        "role": "secondary",
+        "displayName": "Principal on Cloth",
+        "purpose": "Progress bar on the reversed plate (literal, not yet a custom property).",
+        "canonical": "#7fcf9b",
+        "tonalRamp": [
+          "#001102",
+          "#002e15",
+          "#104f2d",
+          "#277247",
+          "#4c9467",
+          "#79b58d",
+          "#a6d7b5",
+          "#d4fadf"
+        ]
+      },
+      "interest": {
+        "role": "tertiary",
+        "displayName": "Interest Amber",
+        "purpose": "Interest text; darkened for contrast.",
+        "canonical": "#a8700f",
+        "tonalRamp": [
+          "#190500",
+          "#3b1d00",
+          "#5f3800",
+          "#875500",
+          "#ab7728",
+          "#c99c5f",
+          "#e8c291",
+          "#ffe9c3"
+        ],
+        "dark": "#e3aa4d"
+      },
+      "interest-fill": {
+        "role": "tertiary",
+        "displayName": "Interest Fill",
+        "purpose": "Interest bars and chart fills only.",
+        "canonical": "#d79a2b",
+        "tonalRamp": [
+          "#1a0500",
+          "#3c1c00",
+          "#613700",
+          "#895400",
+          "#ad7600",
+          "#cb9c51",
+          "#eac287",
+          "#ffe9bc"
+        ],
+        "dark": "#d99a35"
+      },
+      "interest-soft": {
+        "role": "tertiary",
+        "displayName": "Interest Tint",
+        "purpose": "Paid-late badge ground.",
+        "canonical": "#f6ecd7",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29241b",
+          "#484134",
+          "#686050",
+          "#8a8170",
+          "#aca495",
+          "#cfc9bc",
+          "#f3eee4"
+        ],
+        "dark": "#34280f"
+      },
+      "overdue": {
+        "role": "tertiary",
+        "displayName": "Overdue Red",
+        "purpose": "Overdue, alerts, danger, invalid.",
+        "canonical": "#b3322a",
+        "tonalRamp": [
+          "#240000",
+          "#4d0102",
+          "#781915",
+          "#a7322a",
+          "#cf574b",
+          "#eb8376",
+          "#ffafa2",
+          "#ffdad0"
+        ],
+        "dark": "#f07a6b"
+      },
+      "overdue-soft": {
+        "role": "tertiary",
+        "displayName": "Overdue Tint",
+        "purpose": "Overdue badge and alert ground.",
+        "canonical": "#f6e1de",
+        "tonalRamp": [
+          "#100909",
+          "#2c2221",
+          "#4b3e3d",
+          "#6d5d5a",
+          "#8f7e7b",
+          "#b0a19f",
+          "#d3c6c4",
+          "#f6ecea"
+        ],
+        "dark": "#3a1915"
+      },
+      "projected": {
+        "role": "neutral",
+        "displayName": "Projection Ink",
+        "purpose": "Projected rows, projected chart series.",
+        "canonical": "#8a93a0",
+        "tonalRamp": [
+          "#080b10",
+          "#21252c",
+          "#3c424b",
+          "#5a626d",
+          "#7b838f",
+          "#9ea6b0",
+          "#c4cad2",
+          "#eaeff6"
+        ],
+        "dark": "#847e73"
+      }
+    },
+    "themes": {
+      "light": {
+        "selector": ":root",
+        "description": "The passbook under office daylight."
+      },
+      "dark": {
+        "selector": ":root[data-theme=\"dark\"]",
+        "description": "The passbook under a desk lamp at night: warm, low-chroma ground; navy cover kept navy. Per-token values in colorMeta.<token>.dark.",
+        "themeColorMeta": "#1f3a60"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Plate Figure",
+        "purpose": "Total outstanding on the reversed cloth plate; 34px on phones, 40px from sm."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "Page h1; 22px on phones, 24px from sm."
+      },
+      "title": {
+        "displayName": "Panel Title",
+        "purpose": "Panel and empty-state headings; dialog titles at 16px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells, form text, menus."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Figure-list labels, legends, secondary row text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table column headers (sentence case, ink-3), captions."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Status badges."
+      },
+      "stamp": {
+        "displayName": "Stamp Lettering",
+        "purpose": "Verified teller stamp only (uppercase). Today chip uses the same tracking at 11px."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The num utility: tabular lining numerals for every amount, date, rate and count; paise at 55% opacity."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgb(23 32 46 / 0.06), 0 4px 14px -6px rgb(23 32 46 / 0.12)",
+        "dark": "0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5)",
+        "purpose": "Reversed plate at rest; hover lift on loan cards."
+      },
+      {
+        "name": "pop",
+        "value": "0 2px 6px rgb(23 32 46 / 0.08), 0 16px 40px -12px rgb(23 32 46 / 0.28)",
+        "dark": "0 2px 6px rgb(0 0 0 / 0.35), 0 18px 44px -12px rgb(0 0 0 / 0.7)",
+        "purpose": "Dialogs, popovers, menus, tooltips, mobile nav sheet."
+      },
+      {
+        "name": "press-edge",
+        "value": "0 1px 0 rgb(0 0 0 / 0.08)",
+        "purpose": "Hairline under primary buttons."
+      },
+      {
+        "name": "segment-raise",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08)",
+        "purpose": "Selected option in the segmented control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default for press, lift, pop-in, dialog-in, sidebar width, progress width."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "On-screen movement between two states."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Mobile navigation sheet slide-in."
+      },
+      {
+        "name": "press",
+        "value": "160ms ease-out, scale(0.97)",
+        "purpose": "Active state on every pressable."
+      },
+      {
+        "name": "color",
+        "value": "150ms ease",
+        "purpose": "Background, border and text colour changes."
+      },
+      {
+        "name": "lift",
+        "value": "200ms ease-out, translateY(-2px) + sheet shadow",
+        "purpose": "Hover on navigable loan cards, fine pointers only."
+      },
+      {
+        "name": "pop-in",
+        "value": "160ms ease-out, from opacity 0 scale(0.96), origin at trigger",
+        "purpose": "Popovers, menus, tooltips."
+      },
+      {
+        "name": "dialog-in",
+        "value": "220ms ease-out, from opacity 0 translateY(2%) scale(0.97)",
+        "purpose": "Dialogs."
+      },
+      {
+        "name": "overlay-in",
+        "value": "200ms ease-out, opacity",
+        "purpose": "Scrims (45% ink)."
+      },
+      {
+        "name": "sheet-in",
+        "value": "260ms ease-drawer, translateX(-100%)",
+        "purpose": "Mobile cloth navigation sheet."
+      },
+      {
+        "name": "progress",
+        "value": "500ms ease-out, width",
+        "purpose": "Repayment bar fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms durations",
+        "purpose": "prefers-reduced-motion collapses all animation and transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Fixed cloth sidebar appears; two-column dashboard grids."
+      }
+    ],
+    "layout": {
+      "sidebar": "244px (68px collapsed)",
+      "mobileSheet": "272px",
+      "topBar": "56px",
+      "contentMax": "1320px",
+      "gutter": "16px / 24px from sm",
+      "panelGap": "20px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teller-stamp blue action; one per view region (Record payment, Save).",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Record payment</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:6px;background:var(--stamp,#2a4b96);color:var(--stamp-ink,#fff);font:500 14px/1 \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif;box-shadow:0 1px 0 rgb(0 0 0/.08);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}.ds-btn-primary:hover{background:color-mix(in srgb,var(--stamp,#2a4b96) 90%,transparent)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#2a4b96);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered sheet button for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Export CSV</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:1px solid var(--rule-2,#c3cac4);border-radius:6px;background:var(--sheet,#fafbf9);color:var(--ink,#17202e);font:500 14px/1 \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease}.ds-btn-secondary:hover{background:var(--sheet-2,#f3f5f2);border-color:color-mix(in srgb,var(--ink-3,#6b7482) 50%,transparent)}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus,#2a4b96);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet toolbar and row action.",
+      "html": "<button class=\"ds-btn-ghost\">Edit</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--ink-2,#4a5464);font:500 14px/1 \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,color 150ms ease}.ds-btn-ghost:hover{background:var(--sheet-2,#f3f5f2);color:var(--ink,#17202e)}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus,#2a4b96);outline-offset:2px}"
+    },
+    {
+      "name": "Money Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Tabular money field with rupee prefix; stamp focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Amount</span><span class=\"ds-money\"><span class=\"ds-money-sym\">₹</span><input class=\"ds-input\" inputmode=\"decimal\" value=\"24,350.00\"></span></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:\"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif}.ds-field-label{font-size:13px;font-weight:500;color:var(--ink,#17202e)}.ds-money{position:relative;display:block}.ds-money-sym{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink-3,#6b7482);pointer-events:none}.ds-input{width:100%;height:36px;padding:0 12px 0 28px;border:1px solid var(--rule-2,#c3cac4);border-radius:6px;background:var(--sheet,#fafbf9);color:var(--ink,#17202e);font:400 14px \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif;font-variant-numeric:tabular-nums lining-nums;transition:border-color 150ms,box-shadow 150ms}.ds-input:hover{border-color:color-mix(in srgb,var(--ink-3,#6b7482) 60%,transparent)}.ds-input:focus-visible{outline:none;border-color:var(--stamp,#2a4b96);box-shadow:0 0 0 3px color-mix(in srgb,var(--stamp,#2a4b96) 20%,transparent)}.ds-input[aria-invalid=true]{border-color:var(--overdue,#b3322a)}"
+    },
+    {
+      "name": "Cloth Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar items on flat navy cloth.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1\"/></svg>Dashboard</a><a class=\"ds-nav-item\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>Transactions</a></nav>",
+      "css": ".ds-nav{display:grid;gap:2px;width:220px;padding:12px;background:var(--cloth,#1c3557);border-radius:8px;font-family:\"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif}.ds-nav-item{display:flex;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:6px;color:var(--cloth-ink-2,#b6c3d6);font-size:14px;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-nav-item:hover{background:rgb(255 255 255/.06);color:var(--cloth-ink,#ece6d6)}.ds-nav-item.is-active{background:rgb(255 255 255/.1);color:var(--cloth-ink,#ece6d6);font-weight:500;box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}.ds-nav-item:focus-visible{outline:2px solid var(--cloth-ink,#ece6d6);outline-offset:2px}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-principal",
+      "description": "Tinted status badges; icon and word always accompany the colour.",
+      "html": "<span class=\"ds-badge ds-badge-principal\">✓ Paid</span> <span class=\"ds-badge ds-badge-interest\">Paid late</span> <span class=\"ds-badge ds-badge-overdue\">! Overdue</span> <span class=\"ds-badge ds-badge-projected\">Projected</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid transparent;border-radius:4px;font:600 11px/1 \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif;letter-spacing:.01em;white-space:nowrap}.ds-badge-principal{background:var(--principal-soft,#e1efe5);color:var(--principal,#2c7a47)}.ds-badge-interest{background:var(--interest-soft,#f6ecd7);color:var(--interest,#a8700f)}.ds-badge-overdue{background:var(--overdue-soft,#f6e1de);color:var(--overdue,#b3322a)}.ds-badge-projected{border:1px dashed var(--rule-2,#c3cac4);color:var(--ink-3,#6b7482)}"
+    },
+    {
+      "name": "Reversed Plate",
+      "kind": "card",
+      "refersTo": "cloth-plate",
+      "description": "The one navy cloth figure plate per screen: total outstanding, progress, debt-free date.",
+      "html": "<section class=\"ds-plate\"><h2 class=\"ds-plate-h\">Total outstanding</h2><p class=\"ds-plate-fig\">₹38,42,610<span>.00</span></p><div class=\"ds-plate-row\"><span>Principal repaid</span><span class=\"ds-num\">41.3%</span></div><div class=\"ds-plate-track\"><div style=\"width:41.3%\"></div></div><dl class=\"ds-plate-foot\"><div><dt>Debt-free by</dt><dd>Mar 2034</dd></div><div><dt>Monthly commitment</dt><dd class=\"ds-num\">₹52,400</dd></div></dl></section>",
+      "css": ".ds-plate{max-width:420px;padding:24px;border-radius:8px;background:var(--cloth,#1c3557);color:var(--cloth-ink,#ece6d6);box-shadow:0 1px 2px rgb(23 32 46/.06),0 4px 14px -6px rgb(23 32 46/.12);font-family:\"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif}.ds-plate-h{margin:0;font-size:13px;font-weight:500;color:var(--cloth-ink-2,#b6c3d6)}.ds-plate-fig{margin:6px 0 24px;font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}.ds-plate-fig span{opacity:.55}.ds-plate-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--cloth-ink-2,#b6c3d6)}.ds-num{font-variant-numeric:tabular-nums lining-nums;font-weight:600;color:var(--cloth-ink,#ece6d6)}.ds-plate-track{height:8px;border-radius:999px;background:rgb(255 255 255/.12);overflow:hidden}.ds-plate-track div{height:100%;border-radius:999px;background:#7fcf9b}.ds-plate-foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0;padding-top:16px;border-top:1px solid rgb(255 255 255/.1);font-size:13px}.ds-plate-foot dt{color:var(--cloth-ink-2,#b6c3d6)}.ds-plate-foot dd{margin:2px 0 0;font-size:16px;font-weight:600}"
+    },
+    {
+      "name": "Passbook Table",
+      "kind": "custom",
+      "refersTo": "verified-stamp",
+      "description": "Signature move: ruled passbook page with running balance, Verified stamp vs dotted Estimated, Today perforation and projected rows in lighter ink.",
+      "html": "<table class=\"ds-pb\"><thead><tr><th>Date</th><th>Entry</th><th class=\"r\">Interest</th><th class=\"r\">Principal</th><th class=\"r\">Balance</th><th>Source</th></tr></thead><tbody><tr><td>05 Oct 2026</td><td>EMI</td><td class=\"r i\">28,140<span>.00</span></td><td class=\"r p\">24,260<span>.00</span></td><td class=\"r b\">38,66,870<span>.00</span></td><td><span class=\"ds-stamp\" tabindex=\"0\">Verified</span></td></tr><tr><td>05 Nov 2026</td><td>EMI</td><td class=\"r i\">27,960<span>.00</span></td><td class=\"r p\">24,440<span>.00</span></td><td class=\"r b\">38,42,430<span>.00</span></td><td><span class=\"ds-est\" tabindex=\"0\">Estimated</span></td></tr><tr class=\"ds-today\"><td colspan=\"6\"><div><i></i><span>Today · projected below</span><i></i></div></td></tr><tr class=\"ds-proj\"><td>05 Dec 2026</td><td>EMI #84</td><td class=\"r\">27,780<span>.00</span></td><td class=\"r\">24,620<span>.00</span></td><td class=\"r\">38,17,810<span>.00</span></td><td><span class=\"ds-badge-proj\">Projected</span></td></tr></tbody></table>",
+      "css": ".ds-pb{width:100%;min-width:620px;border-collapse:collapse;background:var(--sheet,#fafbf9);color:var(--ink,#17202e);font:400 14px \"Public Sans Variable\", ui-sans-serif, system-ui, sans-serif}.ds-pb th{padding:8px 10px;background:var(--sheet-2,#f3f5f2);border-top:1px solid var(--rule,#d8ddd8);border-bottom:1px solid var(--rule,#d8ddd8);text-align:left;font-size:12px;font-weight:500;color:var(--ink-3,#6b7482)}.ds-pb td{padding:8px 10px;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}.ds-pb tbody tr{border-bottom:1px solid var(--rule,#d8ddd8)}.ds-pb tbody tr:last-child,.ds-pb tr.ds-today{border-bottom:0}.ds-pb .r{text-align:right}.ds-pb td span{opacity:.55}.ds-pb .i{color:var(--interest,#a8700f)}.ds-pb .p{color:var(--principal,#2c7a47)}.ds-pb .b{font-weight:500}.ds-stamp{display:inline-flex;transform:rotate(-4deg);padding:1px 6px;border:1.5px double var(--stamp,#2a4b96);border-radius:3px;color:var(--stamp,#2a4b96);font-size:10px;font-weight:700;line-height:14px;letter-spacing:.08em;text-transform:uppercase;opacity:1!important}.ds-est{border-bottom:1px dotted var(--ink-3,#6b7482);color:var(--ink-3,#6b7482);font-size:11px;line-height:16px;opacity:1!important}.ds-stamp:focus-visible,.ds-est:focus-visible{outline:2px solid var(--focus,#2a4b96);outline-offset:2px}.ds-today td{padding:0}.ds-today div{display:flex;align-items:center;gap:12px;padding:10px 0}.ds-today i{flex:1;height:4px;background-image:radial-gradient(circle,var(--rule-2,#c3cac4) 1.2px,transparent 1.6px);background-size:8px 4px;background-repeat:repeat-x}.ds-today span{opacity:1!important;padding:2px 10px;border:1px solid var(--rule-2,#c3cac4);border-radius:999px;background:var(--sheet,#fafbf9);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5464)}.ds-proj td{color:var(--projected,#8a93a0)}.ds-badge-proj{opacity:1!important;display:inline-flex;padding:2px 6px;border:1px dashed var(--rule-2,#c3cac4);border-radius:4px;font-size:11px;font-weight:600;line-height:1;color:var(--ink-3,#6b7482)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Passbook That Knows the Future",
+    "overview": "LoanLedger is a bank passbook carried into software. The shell is its navy cloth cover; the working surface is pale, cool passbook stock; text is blue-black stamp-pad ink. The past is printed line by line with a running balance, and the future continues on the same page in a lighter projection ink below a perforated \"Today\" divider. Bank-verified lines carry an inked teller stamp; model estimates carry a dotted pencil underline. The system is dense where a ledger is dense (tables, figure lists) and calm everywhere else.\n\nThe palette is restrained to paper neutrals, one navy cover, one teller-stamp blue for verified marks and primary actions, and three semantic money colours fixed by the product: principal green, interest amber, overdue red. One family, Public Sans, does every job, with tabular lining figures on every amount. Corners are small (4 to 8px), rules are hairline, depth is a quiet sheet shadow on lifted layers. There is no glass and no decorative gradient. The dark theme is the same passbook read under a desk lamp at night: a warm, low-chroma ground with cream ink, the navy cover kept navy.\n\nThe world refuses the category default of a dashboard made of floating KPI cards with sparklines and a blue accent. Figures sit in definition lists and passbook tables; the single reversed navy plate is the only \"hero\" figure.",
+    "keyCharacteristics": [
+      "Navy cloth cover (sidebar, reversed plate) around cool paper pages.",
+      "Ruled lines live inside ledger tables only; panels are bordered sheets, not ruled paper.",
+      "Every amount in tabular lining numerals; paise dimmed so rupees read first.",
+      "Verified vs Estimated is carried by shape and wording (stamp vs dotted underline), never colour alone.",
+      "Projected rows below a perforated \"Today\" divider in lighter projection ink.",
+      "Light theme is office daylight; dark theme is a warm lamp-lit desk."
+    ],
+    "rules": [
+      {
+        "name": "The Money Colour Rule",
+        "body": "Green means principal, amber means interest, red means overdue, everywhere: columns, badges, bars and charts. No other meaning may borrow these hues, and none of them appears without a label, icon or word beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Stamp Rule",
+        "body": "Teller-stamp blue is the only action and verification colour. It marks what the user can do and what the bank confirmed; it is not decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lamp Rule",
+        "body": "The dark theme is warm and low-chroma, never a cool blue-black. Only the cloth cover stays navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Every amount, date, rate, percentage and count renders with tabular lining numerals. Body text keeps proportional figures; figures switch to tabular explicitly. Paise are dimmed to 55% opacity so rupees read first.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Public Sans does display, body and labels. Weight and size carry hierarchy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stamp Lettering Rule",
+        "body": "Uppercase tracked lettering belongs to in-world marks (the Verified stamp, the Today perforation chip, the date stub's month). It is not a heading style and never sits above a title as a label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Panels are bordered, not shadowed. A shadow means the thing floats above the page or responds to the pointer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do render every amount through the tabular figure treatment, right-aligned in tables.",
+      "Do pair every money colour with a word or icon: \"Overdue\" with a warning icon, \"Paid\" with a check.",
+      "Do show projections in projection ink below a Today perforation, on the same table as the printed history.",
+      "Do mark bank-verified lines with the teller stamp and model estimates with the dotted Estimated note.",
+      "Do keep figures in definition lists and passbook tables; use the reversed cloth plate once per screen for the headline figure.",
+      "Do use rule hairlines and sheet-2 bands for structure before reaching for a shadow.",
+      "Do read chart colours from the theme tokens so charts follow light and dark."
+    ],
+    "donts": [
+      "Don't build dashboards from floating KPI cards with sparklines.",
+      "Don't use glass, backdrop blur or decorative gradient fills; gradients appear only as drawing technique (perforation dots, the loading shimmer).",
+      "Don't give the cloth a weave, sheen or texture; it is flat navy.",
+      "Don't rule panels like notebook paper; ruling belongs to ledger tables.",
+      "Don't use green, amber or red for anything but principal, interest and overdue.",
+      "Don't make the dark theme a cool blue-black; keep the ground warm and low-chroma.",
+      "Don't use uppercase tracked lettering as a section kicker or eyebrow above a heading."
+    ]
+  }
+}

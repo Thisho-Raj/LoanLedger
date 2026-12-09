@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Passbook world. Light: a bank passbook page under office daylight.
+   Dark: the same passbook read under a desk lamp at night.
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #eef1ee;          /* page ground: cool passbook stock */
+  --sheet: #fafbf9;          /* panels / table pages */
+  --sheet-2: #f3f5f2;        /* second neutral layer: headers, inputs */
+  --ink: #17202e;            /* blue-black stamp-pad ink */
+  --ink-2: #4a5464;          /* secondary text */
+  --ink-3: #6b7482;          /* tertiary: labels, captions (4.6:1 on sheet) */
+  --rule: #d8ddd8;           /* hairline rules */
+  --rule-2: #c3cac4;
+  --cloth: #1c3557;          /* navy cloth cover: sidebar, reversed plate */
+  --cloth-2: #24426a;
+  --cloth-ink: #ece6d6;      /* cream lettering on cloth */
+  --cloth-ink-2: #b6c3d6;
+  --stamp: #2a4b96;          /* teller-stamp blue: primary actions, verified mark */
+  --stamp-ink: #ffffff;
+  --stamp-soft: #e3e9f6;
+  --principal: #2c7a47;
+  --principal-soft: #e1efe5;
+  --interest: #a8700f;       /* amber, darkened for text contrast */
+  --interest-fill: #d79a2b;  /* amber for chart fills */
+  --interest-soft: #f6ecd7;
+  --overdue: #b3322a;
+  --overdue-soft: #f6e1de;
+  --projected: #8a93a0;      /* lighter projection ink */
+  --focus: #2a4b96;
+  --shadow: 0 1px 2px rgb(23 32 46 / 0.06), 0 4px 14px -6px rgb(23 32 46 / 0.12);
+  --shadow-pop: 0 2px 6px rgb(23 32 46 / 0.08), 0 16px 40px -12px rgb(23 32 46 / 0.28);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #181715;          /* dim desk, lamp-lit: warm, low chroma */
+  --sheet: #201f1c;          /* the passbook page under the lamp */
+  --sheet-2: #282623;
+  --ink: #ece6d8;
+  --ink-2: #c3bcae;
+  --ink-3: #9b9486;
+  --rule: #34312c;
+  --rule-2: #46423b;
+  --cloth: #1f3a60;          /* navy cover stays navy and reads against the page */
+  --cloth-2: #27466f;
+  --cloth-ink: #ebe6d9;
+  --cloth-ink-2: #92a3bd;
+  --stamp: #8eaaf0;
+  --stamp-ink: #0c1628;
+  --stamp-soft: #1d2d4d;
+  --principal: #67bd86;
+  --principal-soft: #15301f;
+  --interest: #e3aa4d;
+  --interest-fill: #d99a35;
+  --interest-soft: #34280f;
+  --overdue: #f07a6b;
+  --overdue-soft: #3a1915;
+  --projected: #847e73;
+  --focus: #8eaaf0;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 44px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
+  --color-cloth: var(--cloth);
+  --color-cloth-2: var(--cloth-2);
+  --color-cloth-ink: var(--cloth-ink);
+  --color-cloth-ink-2: var(--cloth-ink-2);
+  --color-stamp: var(--stamp);
+  --color-stamp-ink: var(--stamp-ink);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-principal: var(--principal);
+  --color-principal-soft: var(--principal-soft);
+  --color-interest: var(--interest);
+  --color-interest-fill: var(--interest-fill);
+  --color-interest-soft: var(--interest-soft);
+  --color-overdue: var(--overdue);
+  --color-overdue-soft: var(--overdue-soft);
+  --color-projected: var(--projected);
+  --shadow-sheet: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-drawer: var(--ease-drawer);
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "tnum" 0, "ss01" 0;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--stamp-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  input,
+  textarea,
+  select {
+    caret-color: var(--stamp);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.012em;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-2) transparent;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rule-2);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+  }
+  :root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+  }
+}
+
+/* ------------------------------------------------------------------ utilities */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Press feedback for anything pressable; hover lift only on fine pointers. */
+@utility pressable {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, box-shadow 150ms ease;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@utility lift {
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 150ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+  }
+}
+
+/* Passbook page: ruled rows inside ledger tables only. */
+@utility passbook {
+  & tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  & tbody tr:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* The "Today" perforation between printed history and projected rows. */
+@utility perforation {
+  background-image: radial-gradient(circle, var(--rule-2) 1.2px, transparent 1.6px);
+  background-size: 8px 4px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+
+/* The navy cloth cover (sidebar & reversed plate): a flat colour, no faked texture. */
+@utility cloth {
+  background-color: var(--cloth);
+}
+
+/* Popovers and menus scale from their trigger (Radix exposes the origin). */
+@utility pop-in {
+  transform-origin: var(--radix-popper-transform-origin, var(--radix-dropdown-menu-content-transform-origin, top));
+  animation: pop-in 160ms var(--ease-out);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+}
+@keyframes sheet-in {
+  from { transform: translateX(-100%); }
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

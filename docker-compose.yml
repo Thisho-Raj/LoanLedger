@@ -1,0 +1,45 @@
+# LoanLedger: `cp .env.example .env`, set secrets, then `docker compose up -d --build`.
+# App: http://localhost:${WEB_PORT:-8080}   API docs: http://localhost:${WEB_PORT:-8080}/api/docs
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-loanledger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-loanledger}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-loanledger} -d ${POSTGRES_DB:-loanledger}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      LL_ENVIRONMENT: ${LL_ENVIRONMENT:-production}
+      LL_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-loanledger}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-loanledger}
+      LL_SECRET_KEY: ${LL_SECRET_KEY:?set LL_SECRET_KEY in .env}
+      LL_COOKIE_SECURE: ${LL_COOKIE_SECURE:-true}
+      LL_SEED_DEMO: ${LL_SEED_DEMO:-false}
+      LL_RATE_LIMIT_AUTH_PER_MINUTE: ${LL_RATE_LIMIT_AUTH_PER_MINUTE:-10}
+    expose:
+      - "8000"
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+
+volumes:
+  pgdata:
