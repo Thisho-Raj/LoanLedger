@@ -83,3 +83,28 @@ def test_security_headers(client):
     r = client.get("/auth/me")
     assert r.headers["X-Content-Type-Options"] == "nosniff"
     assert r.headers["Cache-Control"] == "no-store"
+
+
+def test_admin_created_username_can_sign_in(client, monkeypatch):
+    """create-user may bypass the strength rule for one account; sign-up still enforces it."""
+    from app import cli
+
+    monkeypatch.setenv("LL_NEW_PASSWORD", "12345678")
+    cli.create_user("Yamini", "Yamini", allow_weak=True)
+    r = client.post("/auth/login", {"email": "yamini", "password": "12345678"})
+    assert r.status_code == 200, r.text
+    assert r.json()["user"]["email"] == "yamini"
+    client.post("/auth/logout")
+    assert client.post("/auth/login", {"email": "Yamini", "password": "wrong"}).status_code == 401
+    # Public sign-up still rejects a non-email login and a weak password.
+    assert client.post("/auth/register", {"email": "someone", "password": "Secure-pass-123"}).status_code == 422
+    assert client.post("/auth/register", {"email": "x@example.com", "password": "12345678"}).status_code == 422
+
+
+def test_create_user_enforces_rule_without_flag(client, monkeypatch):
+    import pytest
+    from app import cli
+
+    monkeypatch.setenv("LL_NEW_PASSWORD", "12345678")
+    with pytest.raises(SystemExit):
+        cli.create_user("someone", "", allow_weak=False)

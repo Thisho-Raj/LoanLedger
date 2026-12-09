@@ -1,7 +1,12 @@
 """Maintenance commands.
 
     python -m app.cli seed-demo [--email demo@loanledger.app] [--password Demo-pass-2024]
+    python -m app.cli create-user --login NAME [--display-name NAME] [--allow-weak-password]
     python -m app.cli recalc-all
+
+create-user reads the password from LL_NEW_PASSWORD or prompts for it, so it never
+lands in shell history. --allow-weak-password skips the strength rule for this one
+account only; sign-up and password changes keep enforcing it.
 """
 
 from __future__ import annotations
@@ -129,6 +134,35 @@ def seed_demo(email: str, password: str) -> None:
         print(f"Demo user created: {email} / {password}")
 
 
+def create_user(login: str, display_name: str, allow_weak: bool) -> None:
+    import getpass
+    import os
+
+    from .schemas import _strong_password
+
+    login = login.strip().lower()
+    if not login or len(login) > 254:
+        raise SystemExit("login must be 1-254 characters")
+    password = os.environ.get("LL_NEW_PASSWORD") or getpass.getpass("Password: ")
+    if not password:
+        raise SystemExit("empty password")
+    if not allow_weak:
+        try:
+            _strong_password(password)
+            if len(password) < 10:
+                raise ValueError("use at least 10 characters")
+        except ValueError as e:
+            raise SystemExit(f"password rejected: {e} (or pass --allow-weak-password)") from None
+    with SessionLocal() as db:
+        if db.scalar(select(User).where(User.email == login)):
+            raise SystemExit(f"{login} already exists")
+        user = User(email=login, password_hash=hash_password(password), display_name=display_name or login)
+        user.preferences = UserPreferences()
+        db.add(user)
+        db.commit()
+    print(f"Created user '{login}'. Sign in with it in the Email or username field.")
+
+
 def recalc_all() -> None:
     with SessionLocal() as db:
         loans = list(db.scalars(select(Loan)).unique())
@@ -144,10 +178,16 @@ def main() -> None:
     s = sub.add_parser("seed-demo")
     s.add_argument("--email", default="demo@loanledger.app")
     s.add_argument("--password", default="Demo-pass-2024")
+    c = sub.add_parser("create-user")
+    c.add_argument("--login", required=True, help="email or username (stored lower-case)")
+    c.add_argument("--display-name", default="")
+    c.add_argument("--allow-weak-password", action="store_true")
     sub.add_parser("recalc-all")
     a = p.parse_args()
     if a.cmd == "seed-demo":
         seed_demo(a.email, a.password)
+    elif a.cmd == "create-user":
+        create_user(a.login, a.display_name, a.allow_weak_password)
     else:
         recalc_all()
 

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address"),
+  email: z.string().trim().min(1, "Enter your email or username"),
   password: z.string().min(1, "Enter your password"),
   display_name: z.string().optional(),
 });
@@ -141,8 +141,16 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
                 <Input id="display_name" autoComplete="name" {...form.register("display_name")} />
               </Field>
             )}
-            <Field label="Email" htmlFor="email" error={err.email?.message}>
-              <Input id="email" type="email" autoComplete="email" aria-invalid={!!err.email} {...form.register("email")} />
+            <Field label={mode === "login" ? "Email or username" : "Email"} htmlFor="email" error={err.email?.message}>
+              <Input
+                id="email"
+                type={mode === "login" ? "text" : "email"}
+                autoComplete={mode === "login" ? "username" : "email"}
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-invalid={!!err.email}
+                {...form.register("email")}
+              />
             </Field>
             <Field
               label="Password"
