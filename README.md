@@ -20,6 +20,23 @@ It never moves money. It only keeps the record.
   disbursements, simulator, settings), transactions, calculator, simulator,
   analytics, CSV/PDF reports, in-app reminders, export/restore, light and dark.
 
+## Deploy free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Thisho-Raj/LoanLedger)
+
+The button reads [`render.yaml`](render.yaml) and creates a free web service
+(the root `Dockerfile`: the API serving the built React app on one origin) plus a
+free Postgres database. A secret key is generated for you, migrations run on
+start, and the demo account is seeded (`LL_SEED_DEMO`; set it to `false` to skip).
+
+Free-tier limits to know about:
+- The web service sleeps after about 15 minutes idle; the first visit afterwards
+  takes up to a minute to wake it.
+- Render's free Postgres expires 30 days after creation. For a database that
+  lasts, create a free one at [Neon](https://neon.tech) and paste its connection
+  string into the service's `LL_DATABASE_URL` environment variable
+  (`postgres://…` URLs are accepted as-is).
+
 ## Quick start (Docker)
 
 ```bash

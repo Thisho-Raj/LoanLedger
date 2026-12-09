@@ -1,0 +1,31 @@
+# Render Blueprint: one free web service + one free Postgres database.
+# Deploy: https://render.com/deploy?repo=https://github.com/Thisho-Raj/LoanLedger
+services:
+  - type: web
+    name: loanledger
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LL_ENVIRONMENT
+        value: production
+      - key: LL_SECRET_KEY
+        generateValue: true
+      - key: LL_COOKIE_SECURE
+        value: "true"
+      - key: LL_SEED_DEMO
+        value: "true"
+      - key: LL_CORS_ORIGINS
+        value: "[]"
+      - key: LL_DATABASE_URL
+        fromDatabase:
+          name: loanledger-db
+          property: connectionString
+
+databases:
+  - name: loanledger-db
+    plan: free
+    databaseName: loanledger
+    user: loanledger
