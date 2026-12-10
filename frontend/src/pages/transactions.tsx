@@ -68,7 +68,7 @@ export default function Transactions() {
   };
   const SortHead = ({ s, children, right }: { s: Sort; children: React.ReactNode; right?: boolean }) => (
     <th className={cn("px-3 py-2 font-medium", right && "text-right")} aria-sort={sort === s ? (order === "asc" ? "ascending" : "descending") : "none"}>
-      <button onClick={() => sortBy(s)} className={cn("inline-flex items-center gap-1 hover:text-ink", sort === s && "text-ink")}>
+      <button onClick={() => sortBy(s)} className={cn("touch-target inline-flex items-center gap-1 hover:text-ink", sort === s && "text-ink")}>
         {children}
         {sort === s && (order === "asc" ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
       </button>
@@ -109,7 +109,7 @@ export default function Transactions() {
       />
 
       <Panel className="mb-4 p-3 sm:p-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden />
             <Input aria-label="Search transactions" placeholder="Search reference, notes, loan" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -137,15 +137,15 @@ export default function Transactions() {
           </Select>
         </div>
         <div className="mt-3 flex flex-wrap items-end gap-3">
-          <label className="grid gap-1 text-xs text-ink-3">
+          <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
             From
             <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="w-40" />
           </label>
-          <label className="grid gap-1 text-xs text-ink-3">
+          <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
             To
             <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="w-40" />
           </label>
-          <label className="grid gap-1 text-xs text-ink-3">
+          <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
             Status
             <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-40">
               <option value="active">Active</option>
@@ -187,7 +187,7 @@ export default function Transactions() {
               <thead>
                 <tr className="border-b border-rule bg-sheet-2/70 text-left text-xs text-ink-3">
                   <th className="px-4 py-2 font-medium sm:px-5" aria-sort={sort === "date" ? (order === "asc" ? "ascending" : "descending") : "none"}>
-                    <button onClick={() => sortBy("date")} className={cn("inline-flex items-center gap-1 hover:text-ink", sort === "date" && "text-ink")}>
+                    <button onClick={() => sortBy("date")} className={cn("touch-target inline-flex items-center gap-1 hover:text-ink", sort === "date" && "text-ink")}>
                       Date {sort === "date" && (order === "asc" ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
                     </button>
                   </th>

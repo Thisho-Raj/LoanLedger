@@ -53,7 +53,7 @@ function Wordmark({ compact }: { compact?: boolean }) {
 
 function NavItems({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
   return (
-    <ul className="grid gap-0.5">
+    <ul className="grid grid-cols-1 gap-0.5">
       {NAV.map(({ to, label, icon: Icon, end }) => {
         const link = (
           <NavLink
@@ -62,7 +62,7 @@ function NavItems({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?:
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                "group flex h-9 items-center gap-3 rounded-md px-2.5 text-sm text-cloth-ink-2 transition-colors duration-150",
+                "group flex h-9 items-center gap-3 rounded-md px-2.5 text-sm pointer-coarse:h-11 text-cloth-ink-2 transition-colors duration-150",
                 "hover:bg-white/[0.06] hover:text-cloth-ink focus-visible:outline-cloth-ink",
                 isActive && "bg-white/[0.1] font-medium text-cloth-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]",
                 collapsed && "justify-center px-0",
@@ -138,7 +138,7 @@ function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="pressable flex size-9 items-center justify-center rounded-full border border-rule-2 bg-sheet-2 text-xs font-semibold text-ink-2 hover:text-ink"
+          className="pressable touch-target flex size-9 items-center justify-center rounded-full border border-rule-2 bg-sheet-2 text-xs font-semibold text-ink-2 hover:text-ink"
           aria-label="Account menu"
         >
           {initials}

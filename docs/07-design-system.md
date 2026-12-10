@@ -51,5 +51,20 @@ entrance animation. `prefers-reduced-motion` collapses all of it.
 
 Collapsible 244 px / 68 px sidebar (state remembered), mobile drawer below 1024 px,
 sticky top bar with the global **Record payment** action. Content max 1320 px.
-Grids use `minmax(0, …)` tracks so wide tables scroll inside their panel instead
-of pushing the page.
+
+Responsive rules (enforced by `frontend/e2e/responsive.spec.ts` at 320–1440 px, both themes):
+
+- **Every `grid` declares a base column**: `grid grid-cols-1 …` (Tailwind's
+  `minmax(0,1fr)`), with wider layouts added at breakpoints. An implicit grid
+  column is `auto` and grows to its widest child's min-content (a table, a
+  nowrap amount, a scroll row), pushing the page past the viewport. Multi-column
+  tracks likewise use `minmax(0, …)`.
+- Wide content scrolls inside its own container (`overflow-x-auto` on tables,
+  tab rows, the report list), never the page. No page-level `overflow-x-hidden`.
+- Display figures on plates size to their panel:
+  `@container` on the panel, `text-[clamp(1.25rem,10.5cqi,<desktop size>)]` on
+  the figure, so ₹ crore values never wrap or clip.
+- Touch screens (`pointer: coarse`): compact controls carry `touch-target`
+  (an invisible ≥44×44 px hit area, no visual change); form fields become
+  44 px tall with 16 px text (no iOS focus zoom); menu items and drawer links
+  grow to 44 px.

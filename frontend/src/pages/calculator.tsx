@@ -75,7 +75,7 @@ function SliderField({
     else setText(String(value));
   };
   return (
-    <div className="grid gap-2.5">
+    <div className="grid grid-cols-1 gap-2.5">
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="text-[13px] font-medium text-ink-2">
           {label}
@@ -108,7 +108,7 @@ function SliderField({
         <Slider.Thumb
           aria-label={label}
           aria-valuetext={format(value)}
-          className="block size-4 rounded-full border-2 border-stamp bg-sheet shadow-sheet transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp active:scale-95"
+          className="touch-target block size-4 rounded-full border-2 border-stamp bg-sheet shadow-sheet transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp active:scale-95"
         />
       </Slider.Root>
       <div className="flex justify-between text-[11px] text-ink-3">
@@ -137,9 +137,9 @@ function useCalc<T>(path: string, body: Record<string, unknown>, enabled = true)
 
 function ResultPlate({ label, value, sub }: { label: string; value: React.ReactNode; sub?: React.ReactNode }) {
   return (
-    <section aria-live="polite" className="cloth rounded-lg p-5 text-cloth-ink sm:p-6">
+    <section aria-live="polite" className="cloth @container rounded-lg p-5 text-cloth-ink sm:p-6">
       <h2 className="text-[13px] font-medium text-cloth-ink-2">{label}</h2>
-      <p className="mt-1.5 text-[38px] font-semibold leading-none tracking-[-0.02em]">{value}</p>
+      <p className="mt-1.5 text-[clamp(1.25rem,10.5cqi,38px)] font-semibold leading-none tracking-[-0.02em]">{value}</p>
       {sub && <div className="mt-3 text-[13px] text-cloth-ink-2">{sub}</div>}
     </section>
   );
@@ -150,7 +150,7 @@ function Breakdown({ data, principal }: { data: LoanCalc; principal: number }) {
   const rows = data.schedule.map((r) => ({ ...r, closing_principal: r.closing, fees: 0 }));
   const years = aggregateByYear(rows);
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <Panel>
         <PanelHeader title="Where the money goes" as="h3" />
         <div className="px-4 pb-4 pt-3 sm:px-5">
@@ -240,13 +240,13 @@ function EmiTab() {
   }, p > 0 && n >= 1);
   const d = q.data;
   return (
-    <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
       <Panel className="self-start">
-        <div className="grid gap-6 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-5">
           <SliderField id="emi-p" label="Loan amount" value={p} onChange={setP} min={10000} max={20000000} step={10000} format={money} suffix="₹" />
           <SliderField id="emi-r" label="Interest rate" value={r} onChange={setR} min={0} max={30} step={0.05} format={(v) => `${v}%`} suffix="% p.a." />
           <SliderField id="emi-n" label="Tenure" value={n} onChange={setN} min={6} max={360} step={6} format={(v) => formatTenure(v)} suffix="months" />
-          <label className="grid gap-1.5 text-[13px] font-medium text-ink-2">
+          <label className="grid grid-cols-1 gap-1.5 text-[13px] font-medium text-ink-2">
             Repayment type
             <Select value={method} onChange={(e) => setMethod(e.target.value as typeof method)}>
               <option value="fixed_emi">Fixed EMI (reducing balance)</option>
@@ -256,7 +256,7 @@ function EmiTab() {
           </label>
         </div>
       </Panel>
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid grid-cols-1 min-w-0 content-start gap-5">
         {q.error ? (
           <Panel><EmptyState title="Can't calculate this">{(q.error as ApiError).message}</EmptyState></Panel>
         ) : !d ? (
@@ -292,15 +292,15 @@ function TenureTab() {
   const q = useCalc<LoanCalc>("/calculator/tenure", { principal: p.toFixed(2), annual_rate: String(r), payment: a.toFixed(2) }, p > 0 && a > 0);
   const d = q.data;
   return (
-    <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
       <Panel className="self-start">
-        <div className="grid gap-6 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-5">
           <SliderField id="t-p" label="Loan amount" value={p} onChange={setP} min={10000} max={20000000} step={10000} format={money} suffix="₹" />
           <SliderField id="t-r" label="Interest rate" value={r} onChange={setR} min={0} max={30} step={0.05} format={(v) => `${v}%`} suffix="% p.a." />
           <SliderField id="t-a" label="Monthly payment" value={a} onChange={setA} min={1000} max={500000} step={500} format={money} suffix="₹" />
         </div>
       </Panel>
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid grid-cols-1 min-w-0 content-start gap-5">
         {q.error ? (
           <Panel><EmptyState title="This payment never repays the loan">{(q.error as ApiError).message}. Raise the monthly payment.</EmptyState></Panel>
         ) : !d ? (
@@ -333,15 +333,15 @@ function AffordTab() {
   const q = useCalc<LoanCalc>("/calculator/affordability", { payment: a.toFixed(2), annual_rate: String(r), tenure_months: Math.round(n) }, a > 0 && n >= 1);
   const d = q.data;
   return (
-    <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
       <Panel className="self-start">
-        <div className="grid gap-6 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-5">
           <SliderField id="a-a" label="EMI you can afford" value={a} onChange={setA} min={1000} max={500000} step={500} format={money} suffix="₹" />
           <SliderField id="a-r" label="Interest rate" value={r} onChange={setR} min={0} max={30} step={0.05} format={(v) => `${v}%`} suffix="% p.a." />
           <SliderField id="a-n" label="Tenure" value={n} onChange={setN} min={6} max={360} step={6} format={(v) => formatTenure(v)} suffix="months" />
         </div>
       </Panel>
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid grid-cols-1 min-w-0 content-start gap-5">
         {q.error ? (
           <Panel><EmptyState title="Can't calculate this">{(q.error as ApiError).message}</EmptyState></Panel>
         ) : !d ? (
@@ -383,13 +383,13 @@ function InterestTab() {
   const q = useCalc<InterestCalc>("/calculator/interest", { principal: p.toFixed(2), annual_rate: String(r), years: String(y), compounding: c }, p > 0 && y > 0);
   const d = q.data;
   return (
-    <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
       <Panel className="self-start">
-        <div className="grid gap-6 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:p-5">
           <SliderField id="i-p" label="Principal" value={p} onChange={setP} min={1000} max={10000000} step={1000} format={money} suffix="₹" />
           <SliderField id="i-r" label="Annual rate" value={r} onChange={setR} min={0} max={30} step={0.05} format={(v) => `${v}%`} suffix="%" />
           <SliderField id="i-y" label="Period" value={y} onChange={setY} min={0.5} max={30} step={0.5} format={(v) => `${v} yrs`} suffix="years" />
-          <label className="grid gap-1.5 text-[13px] font-medium text-ink-2">
+          <label className="grid grid-cols-1 gap-1.5 text-[13px] font-medium text-ink-2">
             Compounding
             <Select value={c} onChange={(e) => setC(e.target.value)}>
               {Object.entries(COMPOUNDING_LABELS).map(([k, l]) => (
@@ -399,16 +399,16 @@ function InterestTab() {
           </label>
         </div>
       </Panel>
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid grid-cols-1 min-w-0 content-start gap-5">
         {!d ? (
           <Skeleton className="h-40" />
         ) : (
           <>
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <ResultPlate label="Compound interest" value={<Amount value={d.compound_interest} decimals={0} />} sub={<>Grows to <span className="num text-cloth-ink">{formatMoney(d.compound_total, { decimals: 0 })}</span></>} />
-              <Panel className="p-5 sm:p-6">
+              <Panel className="@container p-5 sm:p-6">
                 <h2 className="text-[13px] font-medium text-ink-3">Simple interest</h2>
-                <p className="mt-1.5 text-[30px] font-semibold leading-none tracking-[-0.02em]"><Amount value={d.simple_interest} decimals={0} /></p>
+                <p className="mt-1.5 text-[clamp(1.25rem,10.5cqi,30px)] font-semibold leading-none tracking-[-0.02em]"><Amount value={d.simple_interest} decimals={0} /></p>
                 <p className="mt-3 text-[13px] text-ink-3">
                   Compounding adds <span className="num font-medium text-interest">{formatMoney(toNumber(d.compound_interest) - toNumber(d.simple_interest), { decimals: 0 })}</span>
                 </p>

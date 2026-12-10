@@ -28,7 +28,7 @@ export function DialogContent({
         {...props}
       >
         <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4">
-          <div className="grid gap-1">
+          <div className="grid grid-cols-1 gap-1">
             <D.Title className="text-base font-semibold text-ink">{title}</D.Title>
             {description ? (
               <D.Description className="text-[13px] text-ink-3">{description}</D.Description>
@@ -36,7 +36,7 @@ export function DialogContent({
               <D.Description className="sr-only">{title}</D.Description>
             )}
           </div>
-          <D.Close className="pressable -mr-1 rounded-md p-1.5 text-ink-3 hover:bg-sheet-2 hover:text-ink" aria-label="Close">
+          <D.Close className="pressable touch-target -mr-1 rounded-md p-1.5 text-ink-3 hover:bg-sheet-2 hover:text-ink" aria-label="Close">
             <X className="size-4" />
           </D.Close>
         </div>

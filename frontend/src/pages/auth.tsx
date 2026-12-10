@@ -117,7 +117,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
   };
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
+    <div className="grid grid-cols-1 min-h-dvh lg:grid-cols-[1fr_1.05fr]">
       <main className="flex items-center justify-center px-5 py-12 sm:px-10">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5">
@@ -135,7 +135,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
               : "Track every loan you have, from the first disbursement to the last EMI."}
           </p>
 
-          <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-8 grid gap-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-8 grid grid-cols-1 gap-4">
             {mode === "register" && (
               <Field label="Your name" htmlFor="display_name" optional>
                 <Input id="display_name" autoComplete="name" {...form.register("display_name")} />

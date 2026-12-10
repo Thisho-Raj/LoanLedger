@@ -19,11 +19,11 @@ function OutstandingPlate({ d }: { d: D }) {
   const t = d.totals;
   const progress = toNumber(d.progress_percent);
   return (
-    <section aria-labelledby="outstanding-h" className="cloth flex flex-col rounded-lg p-5 text-cloth-ink shadow-sheet sm:p-6">
+    <section aria-labelledby="outstanding-h" className="cloth @container flex flex-col rounded-lg p-5 text-cloth-ink shadow-sheet sm:p-6">
       <h2 id="outstanding-h" className="text-[13px] font-medium text-cloth-ink-2">
         Total outstanding principal
       </h2>
-      <p className="mt-1.5 text-[34px] font-semibold leading-none tracking-[-0.02em] sm:text-[40px]">
+      <p className="mt-1.5 text-[clamp(1.25rem,10.5cqi,40px)] font-semibold leading-none tracking-[-0.02em]">
         <Amount value={t.outstanding_principal} decimals={0} />
       </p>
       <p className="mt-2 text-[13px] text-cloth-ink-2">
@@ -129,7 +129,7 @@ function Upcoming({ d }: { d: D }) {
                   <span className="num text-base font-semibold">{u.date.slice(8, 10)}</span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <Link to={`/loans/${u.loan_id}`} className="block truncate text-sm font-medium text-ink hover:underline">
+                  <Link to={`/loans/${u.loan_id}`} className="touch-target block truncate text-sm font-medium text-ink hover:underline">
                     {u.loan_name}
                   </Link>
                   <p className={cn("flex items-center gap-1 text-xs", overdue ? "font-medium text-overdue" : "text-ink-3")}>
@@ -141,7 +141,7 @@ function Upcoming({ d }: { d: D }) {
                   <Amount value={u.amount} className={cn("text-sm font-semibold", overdue && "text-overdue")} />
                   <button
                     onClick={() => record.open({ loanId: u.loan_id, amount: u.amount, type: overdue ? "late_payment" : "emi" })}
-                    className="block w-full text-right text-xs font-medium text-stamp hover:underline"
+                    className="touch-target block w-full text-right text-xs font-medium text-stamp hover:underline"
                   >
                     Record payment
                   </button>
@@ -290,9 +290,9 @@ export default function Dashboard() {
   const q = useDashboard();
   if (q.isPending)
     return (
-      <div className="grid gap-5" aria-busy="true" aria-label="Loading dashboard">
+      <div className="grid grid-cols-1 gap-5" aria-busy="true" aria-label="Loading dashboard">
         <Skeleton className="h-8 w-48" />
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <Skeleton className="h-[264px]" />
           <Skeleton className="h-[264px]" />
         </div>
@@ -330,12 +330,12 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <OutstandingPlate d={d} />
         <Totals d={d} />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
         <Upcoming d={d} />
         <Panel>
           <PanelHeader title="Outstanding balance" description="Printed history, then the projection from today" />
@@ -349,7 +349,7 @@ export default function Dashboard() {
         <LoanRows d={d} />
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Trends d={d} />
         <Panel>
           <PanelHeader title="Scheduled vs paid" description="Each month's planned instalments against what you paid" />

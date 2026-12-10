@@ -143,9 +143,9 @@ function AccountPanel() {
   return (
     <Panel>
       <PanelHeader title="Account" description={user?.email} />
-      <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 p-4 sm:p-5 lg:grid-cols-2">
         <form
-          className="grid content-start gap-3"
+          className="grid grid-cols-1 content-start gap-3"
           onSubmit={async (e) => {
             e.preventDefault();
             try {
@@ -164,7 +164,7 @@ function AccountPanel() {
         </form>
         <form
           noValidate
-          className="grid content-start gap-3"
+          className="grid grid-cols-1 content-start gap-3"
           onSubmit={pw.handleSubmit(async (v) => {
             try {
               await api.post("/auth/change-password", { current_password: v.current_password, new_password: v.new_password });
@@ -299,7 +299,7 @@ function DataPanel() {
           }
         }}
       >
-        <div className="mt-4 grid gap-3">
+        <div className="mt-4 grid grid-cols-1 gap-3">
           <Field label="Password" htmlFor="del-pw">
             <Input id="del-pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </Field>
@@ -317,7 +317,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      <div className="grid max-w-4xl gap-5">
+      <div className="grid grid-cols-1 max-w-4xl gap-5">
         {prefs.data ? <PreferencesPanel prefs={prefs.data} /> : <Skeleton className="h-48" />}
         <AccountPanel />
         <DataPanel />

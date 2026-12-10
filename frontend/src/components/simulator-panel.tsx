@@ -148,10 +148,10 @@ export function SimulatorPanel({ loanId }: { loanId: string }) {
   const applicable = r && emiChanged && (s.goal === "target" || (s.goal === "pay_more" && s.new_emi) || s.prepayment_mode === "reduce_emi");
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
       <Panel className="self-start">
         <PanelHeader title="What if…" description="Nothing here changes your records." />
-        <div className="grid gap-4 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-4 p-4 sm:p-5">
           <div role="radiogroup" aria-label="Scenario" className="grid grid-cols-2 gap-1.5">
             {(
               [
@@ -167,7 +167,7 @@ export function SimulatorPanel({ loanId }: { loanId: string }) {
                 aria-checked={s.goal === g}
                 onClick={() => set("goal", g)}
                 className={cn(
-                  "pressable rounded-md border px-3 py-2 text-left text-[13px] font-medium",
+                  "pressable touch-target rounded-md border px-3 py-2 text-left text-[13px] font-medium",
                   s.goal === g ? "border-stamp bg-stamp-soft text-stamp" : "border-rule-2 text-ink-2 hover:border-ink-3/60 hover:text-ink",
                 )}
               >
@@ -295,7 +295,7 @@ export function SimulatorPanel({ loanId }: { loanId: string }) {
         </div>
       </Panel>
 
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid grid-cols-1 min-w-0 content-start gap-5">
         {err ? (
           <Panel>
             <EmptyState icon={<AlertTriangle />} title="Can't simulate this">
@@ -314,12 +314,12 @@ export function SimulatorPanel({ loanId }: { loanId: string }) {
           <>
             <section
               aria-live="polite"
-              className={cn("cloth rounded-lg p-5 text-cloth-ink transition-opacity sm:p-6", sim.isPending && "opacity-70")}
+              className={cn("cloth @container rounded-lg p-5 text-cloth-ink transition-opacity sm:p-6", sim.isPending && "opacity-70")}
             >
               <h2 className="text-[13px] font-medium text-cloth-ink-2">
                 {toNumber(r.interest_saved) >= 0 ? "Interest you'd save" : "Extra interest you'd pay"}
               </h2>
-              <p className="mt-1 text-[36px] font-semibold leading-none tracking-[-0.02em]">
+              <p className="mt-1 text-[clamp(1.25rem,10.5cqi,36px)] font-semibold leading-none tracking-[-0.02em]">
                 <Amount value={Math.abs(toNumber(r.interest_saved))} decimals={0} />
               </p>
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-cloth-ink-2">
@@ -338,7 +338,7 @@ export function SimulatorPanel({ loanId }: { loanId: string }) {
               </p>
             </section>
 
-            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
               <Panel>
                 <PanelHeader title="Current plan vs scenario" as="h3" />
                 <dl className="px-4 pb-3 pt-1 sm:px-5">

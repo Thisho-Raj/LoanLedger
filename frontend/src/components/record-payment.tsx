@@ -251,8 +251,8 @@ function PaymentForm({ opts, idempotencyKey, onDone }: { opts: OpenOpts; idempot
   }
 
   return (
-    <form onSubmit={handleSubmit((vals) => submit(vals))} noValidate className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit((vals) => submit(vals))} noValidate className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Loan" htmlFor="loan_id" error={err.loan_id?.message}>
           <Select id="loan_id" disabled={!!edit} aria-invalid={!!err.loan_id} {...register("loan_id")}>
             <option value="">Choose a loan…</option>
@@ -300,7 +300,7 @@ function PaymentForm({ opts, idempotencyKey, onDone }: { opts: OpenOpts; idempot
               {edit ? (
                 <p className="text-[13px] text-ink-3">The split is recalculated when you save.</p>
               ) : preview ? (
-                <div className="grid gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   <dl className="grid grid-cols-3 gap-3 text-[13px]">
                     <div>
                       <dt className="text-ink-3">To principal</dt>
@@ -334,8 +334,8 @@ function PaymentForm({ opts, idempotencyKey, onDone }: { opts: OpenOpts; idempot
               )}
             </div>
           ) : (
-            <div className="mt-3 grid gap-3">
-              <div className="grid gap-3 sm:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <Field label="Principal" htmlFor="principal_component" error={err.principal_component?.message}>
                   <MoneyInput id="principal_component" placeholder="0.00" aria-invalid={!!err.principal_component} {...register("principal_component")} />
                 </Field>
@@ -363,7 +363,7 @@ function PaymentForm({ opts, idempotencyKey, onDone }: { opts: OpenOpts; idempot
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Paid by" htmlFor="payment_method">
           <Select id="payment_method" {...register("payment_method")}>
             {Object.entries(PAYMENT_METHODS).map(([k, l]) => (

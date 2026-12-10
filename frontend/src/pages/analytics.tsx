@@ -38,14 +38,14 @@ export default function Analytics() {
 
       <Panel className="mb-5 p-3 sm:p-4">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="grid min-w-0 flex-1 gap-1.5">
+          <div className="grid grid-cols-1 min-w-0 flex-1 gap-1.5">
             <span className="text-xs text-ink-3">Loans</span>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by loan">
               <button
                 onClick={() => setSelected([])}
                 aria-pressed={selected.length === 0}
                 className={cn(
-                  "pressable rounded-full border px-3 py-1 text-[13px]",
+                  "pressable touch-target rounded-full border px-3 py-1 text-[13px]",
                   selected.length === 0 ? "border-stamp bg-stamp-soft font-medium text-stamp" : "border-rule-2 text-ink-2 hover:text-ink",
                 )}
               >
@@ -57,7 +57,7 @@ export default function Analytics() {
                   onClick={() => toggle(l.id)}
                   aria-pressed={selected.includes(l.id)}
                   className={cn(
-                    "pressable rounded-full border px-3 py-1 text-[13px]",
+                    "pressable touch-target rounded-full border px-3 py-1 text-[13px]",
                     selected.includes(l.id) ? "border-stamp bg-stamp-soft font-medium text-stamp" : "border-rule-2 text-ink-2 hover:text-ink",
                   )}
                 >
@@ -66,11 +66,11 @@ export default function Analytics() {
               ))}
             </div>
           </div>
-          <label className="grid gap-1 text-xs text-ink-3">
+          <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
             From
             <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="w-40" />
           </label>
-          <label className="grid gap-1 text-xs text-ink-3">
+          <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
             To
             <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="w-40" />
           </label>
@@ -83,7 +83,7 @@ export default function Analytics() {
       </Panel>
 
       {q.isPending ? (
-        <div className="grid gap-5"><Skeleton className="h-40" /><Skeleton className="h-72" /></div>
+        <div className="grid grid-cols-1 gap-5"><Skeleton className="h-40" /><Skeleton className="h-72" /></div>
       ) : q.isError ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : !d || (d.monthly.length === 0 && d.balance.length === 0) ? (
@@ -91,12 +91,12 @@ export default function Analytics() {
           <EmptyState icon={<BarChart3 />} title="Nothing to analyse yet">Record payments against a loan and the trends build here.</EmptyState>
         </Panel>
       ) : (
-        <div className="grid gap-5">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="grid grid-cols-1 gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <Panel>
               <PanelHeader title="Principal vs interest" description="Everything paid in the selected period" />
-              <div className="px-4 pb-4 pt-3 sm:px-5">
-                <p className="text-[30px] font-semibold leading-none tracking-[-0.02em]"><Amount value={paid} decimals={0} /></p>
+              <div className="@container px-4 pb-4 pt-3 sm:px-5">
+                <p className="text-[clamp(1.25rem,10.5cqi,30px)] font-semibold leading-none tracking-[-0.02em]"><Amount value={paid} decimals={0} /></p>
                 <p className="mt-1.5 text-[13px] text-ink-3">
                   across {months} {months === 1 ? "month" : "months"}
                   {interestShare > 0 && (
@@ -141,7 +141,7 @@ export default function Analytics() {
             </div>
           </Panel>
 
-          <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <Panel>
               <PanelHeader title="Projected vs actual" description="Scheduled instalments against what was paid each month" />
               <div className="px-2 pb-4 pt-3 sm:px-3">

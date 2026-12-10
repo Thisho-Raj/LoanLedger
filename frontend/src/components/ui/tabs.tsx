@@ -22,7 +22,7 @@ export const TabsTrigger = React.forwardRef<
   <T.Trigger
     ref={ref}
     className={cn(
-      "relative -mb-px shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-ink-3 transition-colors duration-150",
+      "touch-target relative -mb-px shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-ink-3 transition-colors duration-150",
       "hover:text-ink data-[state=active]:border-ink data-[state=active]:text-ink focus-visible:-outline-offset-2",
       className,
     )}
@@ -58,7 +58,7 @@ export function Segmented<V extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "pressable rounded-[5px] px-3 py-1 text-[13px] font-medium text-ink-3 hover:text-ink",
+            "pressable touch-target rounded-[5px] px-3 py-1 text-[13px] font-medium text-ink-3 hover:text-ink",
             value === o.value && "bg-sheet text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]",
           )}
         >

@@ -218,7 +218,7 @@ function Section({ title, description, children }: { title: string; description?
   return (
     <Panel>
       <PanelHeader title={title} description={description} />
-      <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5">{children}</div>
+      <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5">{children}</div>
     </Panel>
   );
 }
@@ -282,7 +282,7 @@ function LoanFormInner({ initial, loanId }: { initial: Values; loanId?: string }
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <PageHeader
         back={
-          <Link to={editing ? `/loans/${loanId}` : "/loans"} className="mb-2 inline-flex items-center gap-1 text-[13px] text-ink-3 hover:text-ink">
+          <Link to={editing ? `/loans/${loanId}` : "/loans"} className="touch-target mb-2 inline-flex items-center gap-1 text-[13px] text-ink-3 hover:text-ink">
             <ArrowLeft className="size-3.5" /> {editing ? "Back to loan" : "My Loans"}
           </Link>
         }
@@ -312,7 +312,7 @@ function LoanFormInner({ initial, loanId }: { initial: Values; loanId?: string }
         </p>
       )}
 
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Section title="The loan">
           <Field label="Loan name" htmlFor="name" error={err.name?.message} className="sm:col-span-2">
             <Input id="name" placeholder="e.g. Home loan — Whitefield flat" aria-invalid={!!err.name} {...register("name")} />
@@ -362,7 +362,7 @@ function LoanFormInner({ initial, loanId }: { initial: Values; loanId?: string }
             />
             <div className="p-4 sm:p-5">
               {v.imported ? (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field label="Statement date" htmlFor="opening_balance_date" error={err.opening_balance_date?.message}>
                     <Input id="opening_balance_date" type="date" max={todayISO()} {...register("opening_balance_date")} />
                   </Field>
@@ -383,7 +383,7 @@ function LoanFormInner({ initial, loanId }: { initial: Values; loanId?: string }
               ) : null}
               <div className={v.imported ? "mt-6 border-t border-rule pt-5" : ""}>
                 {v.imported && <p className="mb-3 text-[13px] font-medium text-ink">Future tranches still to be released (optional)</p>}
-                <div className="grid gap-3">
+                <div className="grid grid-cols-1 gap-3">
                   {disb.fields.map((f, i) => (
                     <div key={f.id} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3 sm:grid-cols-[180px_1fr_1fr_auto]">
                       <Field label="Date" htmlFor={`d-date-${i}`} error={err.disbursements?.[i]?.disbursement_date?.message}>
@@ -543,9 +543,9 @@ function LoanFormInner({ initial, loanId }: { initial: Values; loanId?: string }
           <Field label="Other upfront charges" htmlFor="other_charges" optional error={err.other_charges?.message}>
             <MoneyInput id="other_charges" {...register("other_charges")} />
           </Field>
-          <div className="grid gap-1.5 sm:col-span-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:col-span-2">
             <p className="text-[13px] font-medium text-ink-2">Payments are applied to</p>
-            <ol className="grid gap-1.5 sm:max-w-md">
+            <ol className="grid grid-cols-1 gap-1.5 sm:max-w-md">
               {order.map((b, i) => (
                 <li key={b} className="flex items-center gap-2 rounded-md border border-rule bg-sheet-2/60 px-3 py-1.5 text-sm">
                   <span className="num w-4 text-ink-3">{i + 1}</span>

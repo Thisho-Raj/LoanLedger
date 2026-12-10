@@ -3,14 +3,14 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "w-full rounded-md border border-rule-2 bg-sheet px-3 text-sm text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] duration-150 hover:border-ink-3/60 focus-visible:outline-none focus-visible:border-stamp focus-visible:ring-3 focus-visible:ring-stamp/20 disabled:opacity-60 disabled:cursor-not-allowed aria-[invalid=true]:border-overdue aria-[invalid=true]:ring-overdue/15";
+  "w-full rounded-md border border-rule-2 bg-sheet px-3 text-sm text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] duration-150 hover:border-ink-3/60 focus-visible:outline-none focus-visible:border-stamp focus-visible:ring-3 focus-visible:ring-stamp/20 disabled:opacity-60 disabled:cursor-not-allowed aria-[invalid=true]:border-overdue aria-[invalid=true]:ring-overdue/15 pointer-coarse:text-base";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, type, ...props }, ref) => (
     <input
       ref={ref}
       type={type}
-      className={cn(base, "h-9", (type === "number" || props.inputMode === "decimal") && "num", className)}
+      className={cn(base, "h-9 pointer-coarse:h-11", (type === "number" || props.inputMode === "decimal") && "num", className)}
       {...props}
     />
   ),
@@ -26,7 +26,7 @@ Textarea.displayName = "Textarea";
 export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(
   ({ className, children, ...props }, ref) => (
     <div className={cn("relative", className)}>
-      <select ref={ref} className={cn(base, "h-9 cursor-pointer appearance-none pr-9")} {...props}>
+      <select ref={ref} className={cn(base, "h-9 cursor-pointer appearance-none pr-9 pointer-coarse:h-11")} {...props}>
         {children}
       </select>
       <ChevronDown
@@ -47,7 +47,7 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttr
         ref={ref}
         inputMode="decimal"
         autoComplete="off"
-        className={cn(base, "num h-9 pl-7", className)}
+        className={cn(base, "num h-9 pl-7 pointer-coarse:h-11", className)}
         {...props}
       />
     </div>

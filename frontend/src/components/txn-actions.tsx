@@ -54,7 +54,7 @@ function HistoryDialog({ txn, open, onOpenChange }: { txn: Transaction; open: bo
         {q.isPending ? (
           <p className="text-sm text-ink-3">Loading…</p>
         ) : (
-          <ol className="grid gap-4">
+          <ol className="grid grid-cols-1 gap-4">
             {q.data?.map((h) => {
               const changed =
                 h.before && h.after
@@ -69,7 +69,7 @@ function HistoryDialog({ txn, open, onOpenChange }: { txn: Transaction; open: bo
                     </span>
                   </p>
                   {changed.length > 0 && (
-                    <dl className="mt-2 grid gap-1 text-[13px]">
+                    <dl className="mt-2 grid grid-cols-1 gap-1 text-[13px]">
                       {changed.map((k) => (
                         <div key={k} className="grid grid-cols-[130px_1fr] gap-2">
                           <dt className="text-ink-3">{FIELD_LABELS[k]}</dt>

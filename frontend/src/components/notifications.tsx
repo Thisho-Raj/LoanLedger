@@ -51,7 +51,7 @@ export function NotificationsBell() {
         <div className="flex items-center justify-between border-b border-rule px-4 py-3">
           <h2 className="text-sm font-semibold text-ink">Notifications</h2>
           {unread > 0 && (
-            <button onClick={markAll} className="text-xs font-medium text-stamp hover:underline">
+            <button onClick={markAll} className="touch-target text-xs font-medium text-stamp hover:underline">
               Mark all read
             </button>
           )}

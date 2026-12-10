@@ -82,16 +82,16 @@ export default function Reports() {
           </>
         }
       />
-      <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <nav aria-label="Reports" className="self-start">
-          <ul className="grid gap-1 max-lg:flex max-lg:overflow-x-auto max-lg:pb-1">
+          <ul className="grid grid-cols-1 gap-1 max-lg:flex max-lg:overflow-x-auto max-lg:pb-1">
             {REPORTS.map((r) => (
               <li key={r.key} className="max-lg:shrink-0">
                 <button
                   onClick={() => setKey(r.key)}
                   aria-current={key === r.key ? "page" : undefined}
                   className={cn(
-                    "pressable w-full rounded-md border px-3 py-2.5 text-left",
+                    "pressable w-full rounded-md border px-3 py-2.5 text-left pointer-coarse:min-h-11",
                     key === r.key ? "border-rule-2 bg-sheet shadow-sheet" : "border-transparent hover:bg-sheet/60",
                   )}
                 >
@@ -108,7 +108,7 @@ export default function Reports() {
         <Panel className="min-w-0">
           <PanelHeader title={current.title} description={current.hint} />
           <div className="mt-3 flex flex-wrap items-end gap-3 border-y border-rule bg-sheet-2/60 px-4 py-3 sm:px-5">
-            <label className="grid gap-1 text-xs text-ink-3">
+            <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
               Loan
               <Select value={loanId} onChange={(e) => setLoanId(e.target.value)} className="w-48">
                 <option value="">All loans</option>
@@ -118,7 +118,7 @@ export default function Reports() {
               </Select>
             </label>
             {usesType && (
-              <label className="grid gap-1 text-xs text-ink-3">
+              <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
                 Type
                 <Select value={type} onChange={(e) => setType(e.target.value)} className="w-48">
                   <option value="">All types</option>
@@ -128,16 +128,16 @@ export default function Reports() {
                 </Select>
               </label>
             )}
-            <label className="grid gap-1 text-xs text-ink-3">
+            <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
               From
               <Input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="w-40" />
             </label>
-            <label className="grid gap-1 text-xs text-ink-3">
+            <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
               To
               <Input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="w-40" />
             </label>
             {key === "annual_summary" && (
-              <label className="grid gap-1 text-xs text-ink-3">
+              <label className="grid grid-cols-1 gap-1 text-xs text-ink-3">
                 Year
                 <Select value={basis} onChange={(e) => setBasis(e.target.value as typeof basis)} className="w-44">
                   <option value="financial">Financial (Apr–Mar)</option>

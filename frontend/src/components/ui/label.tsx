@@ -29,7 +29,7 @@ export function Field({
   optional?: boolean;
 }) {
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid grid-cols-1 gap-1.5", className)}>
       <Label htmlFor={htmlFor}>
         {label}
         {optional && <span className="ml-1 font-normal text-ink-3">(optional)</span>}

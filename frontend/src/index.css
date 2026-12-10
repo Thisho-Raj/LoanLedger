@@ -175,6 +175,23 @@
   }
 }
 
+/* Touch screens: give compact controls a 44x44px tap area without changing how they look.
+   The invisible ::after layer extends the hit box; desktop pointers are unaffected. */
+@utility touch-target {
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 @utility lift {
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 150ms ease;
   @media (hover: hover) and (pointer: fine) {

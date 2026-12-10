@@ -68,7 +68,7 @@ function Overview({ loan, schedule }: { loan: LoanDetail; schedule: Schedule | u
   const overdue = schedule?.due.filter((d) => d.status === "overdue" || d.status === "partial") ?? [];
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       {overdue.length > 0 && (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-overdue/35 bg-overdue-soft px-4 py-3 text-sm">
           <AlertTriangle className="size-4 text-overdue" aria-hidden />
@@ -84,12 +84,12 @@ function Overview({ loan, schedule }: { loan: LoanDetail; schedule: Schedule | u
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <section aria-labelledby="out-h" className="cloth flex flex-col rounded-lg p-5 text-cloth-ink sm:p-6">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <section aria-labelledby="out-h" className="cloth @container flex flex-col rounded-lg p-5 text-cloth-ink sm:p-6">
           <h2 id="out-h" className="text-[13px] font-medium text-cloth-ink-2">
             Outstanding principal
           </h2>
-          <p className="mt-1.5 text-[36px] font-semibold leading-none tracking-[-0.02em]">
+          <p className="mt-1.5 text-[clamp(1.25rem,10.5cqi,36px)] font-semibold leading-none tracking-[-0.02em]">
             <Amount value={m.outstanding_principal} />
           </p>
           <p className="mt-2 text-[13px] text-cloth-ink-2">
@@ -164,7 +164,7 @@ function Overview({ loan, schedule }: { loan: LoanDetail; schedule: Schedule | u
       </div>
 
       {m.warnings.length > 0 && (
-        <div className="grid gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {m.warnings.map((w) => (
             <p key={w} className="flex items-center gap-2 rounded-lg border border-interest/40 bg-interest-soft px-4 py-3 text-sm">
               <AlertTriangle className="size-4 shrink-0 text-interest" aria-hidden /> {WARNING_TEXT[w] ?? w}
@@ -173,7 +173,7 @@ function Overview({ loan, schedule }: { loan: LoanDetail; schedule: Schedule | u
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Panel>
           <PanelHeader title="Balance path" description="Recorded history, then the projection from today" />
           <div className="px-2 pb-4 pt-3 sm:px-3">{schedule ? <BalanceChart points={balancePoints} /> : <Skeleton className="h-[260px]" />}</div>
@@ -607,9 +607,9 @@ function RateDialog({ loanId, open, onOpenChange, edit }: { loanId: string; open
               onError: (e) => toast.error(e.message),
             }),
           )}
-          className="grid gap-4"
+          className="grid grid-cols-1 gap-4"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Effective from" htmlFor="rc-date" error={err.effective_date?.message} hint="Future dates are allowed for announced resets.">
               <Input id="rc-date" type="date" {...form.register("effective_date")} />
             </Field>
@@ -744,7 +744,7 @@ function FundsTab({ loan }: { loan: LoanDetail }) {
   const total = (disb.data ?? []).reduce((a, d) => a + toNumber(d.amount), 0);
 
   return (
-    <div className="grid gap-5 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
       <Panel>
         <PanelHeader
           title="Disbursements"
@@ -838,7 +838,7 @@ function FundsTab({ loan }: { loan: LoanDetail }) {
         <DialogContent title={disbDialog.edit ? "Edit disbursement" : "Add a disbursement"} description="Principal grows from this date. Future dates are treated as planned tranches.">
           <form
             noValidate
-            className="grid gap-4"
+            className="grid grid-cols-1 gap-4"
             onSubmit={dForm.handleSubmit((v) =>
               saveDisb.mutate(v, {
                 onSuccess: () => {
@@ -849,7 +849,7 @@ function FundsTab({ loan }: { loan: LoanDetail }) {
               }),
             )}
           >
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Date" htmlFor="db-date" error={dForm.formState.errors.disbursement_date?.message}>
                 <Input id="db-date" type="date" {...dForm.register("disbursement_date")} />
               </Field>
@@ -879,7 +879,7 @@ function FundsTab({ loan }: { loan: LoanDetail }) {
         <DialogContent title="Add a fee or penalty" description="It becomes payable, or is added to principal if your lender capitalised it.">
           <form
             noValidate
-            className="grid gap-4"
+            className="grid grid-cols-1 gap-4"
             onSubmit={cForm.handleSubmit((v) =>
               saveCharge.mutate(v, {
                 onSuccess: () => {
@@ -891,7 +891,7 @@ function FundsTab({ loan }: { loan: LoanDetail }) {
               }),
             )}
           >
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Field label="Date" htmlFor="ch-date" error={cForm.formState.errors.charge_date?.message}>
                 <Input id="ch-date" type="date" max={todayISO()} {...cForm.register("charge_date")} />
               </Field>
@@ -983,7 +983,7 @@ function SettingsTab({ loan }: { loan: LoanDetail }) {
   ];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr]">
       <Panel>
         <PanelHeader
           title="Loan terms"
@@ -1004,10 +1004,10 @@ function SettingsTab({ loan }: { loan: LoanDetail }) {
           ))}
         </dl>
       </Panel>
-      <div className="grid content-start gap-5">
+      <div className="grid grid-cols-1 content-start gap-5">
         <Panel>
           <PanelHeader title="Archive or delete" />
-          <div className="grid gap-4 p-4 text-sm sm:p-5">
+          <div className="grid grid-cols-1 gap-4 p-4 text-sm sm:p-5">
             <div>
               <p className="text-ink-2">
                 {loan.archived_at
@@ -1097,7 +1097,7 @@ export default function LoanDetailPage() {
 
   if (loan.isPending)
     return (
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Skeleton className="h-10 w-72" />
         <Skeleton className="h-64" />
       </div>
@@ -1109,7 +1109,7 @@ export default function LoanDetailPage() {
     <>
       <PageHeader
         back={
-          <Link to="/loans" className="mb-2 inline-flex items-center gap-1 text-[13px] text-ink-3 hover:text-ink">
+          <Link to="/loans" className="touch-target mb-2 inline-flex items-center gap-1 text-[13px] text-ink-3 hover:text-ink">
             <ArrowLeft className="size-3.5" /> My Loans
           </Link>
         }

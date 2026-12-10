@@ -12,7 +12,7 @@ export const Switch = React.forwardRef<React.ElementRef<typeof Sw.Root>, React.C
     <Sw.Root
       ref={ref}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-rule-2 transition-colors duration-150 data-[state=checked]:bg-stamp disabled:opacity-50",
+        "touch-target relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-rule-2 transition-colors duration-150 data-[state=checked]:bg-stamp disabled:opacity-50",
         className,
       )}
       {...props}
@@ -28,7 +28,7 @@ export const Checkbox = React.forwardRef<React.ElementRef<typeof Cb.Root>, React
     <Cb.Root
       ref={ref}
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-rule-2 bg-sheet data-[state=checked]:border-stamp data-[state=checked]:bg-stamp",
+        "touch-target flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-rule-2 bg-sheet data-[state=checked]:border-stamp data-[state=checked]:bg-stamp",
         className,
       )}
       {...props}
@@ -92,7 +92,7 @@ export function DropdownMenuItem({ className, destructive, ...props }: React.Com
   return (
     <DM.Item
       className={cn(
-        "flex cursor-default select-none items-center gap-2 rounded-md px-2.5 py-2 text-sm outline-none data-[highlighted]:bg-sheet-2 data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:text-ink-3",
+        "flex cursor-default select-none items-center gap-2 rounded-md px-2.5 py-2 text-sm pointer-coarse:min-h-11 outline-none data-[highlighted]:bg-sheet-2 data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:text-ink-3",
         destructive ? "text-overdue [&_svg]:text-overdue" : "text-ink",
         className,
       )}
